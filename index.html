@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hoppers</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@videojs/html/cdn/video.js"
+    ></script>
+  </head>
+  <body>
+    <div class="page-bg"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <i class="fa-solid fa-film"></i>
+        <span>Hoppers</span>
+      </div>
+    </header>
+
+    <div class="title">
+      <p>Chào mừng đến với buổi xem phim tình cảm của Huy Pi và Nbes</p>
+      <i class="fa-solid fa-heart"></i>
+    </div>
+    <div class="subtitle">
+      Anh yêu em lắm
+      <i class="fa-solid fa-face-grin-tongue"></i>
+      <i class="fa-solid fa-face-kiss-wink-heart"></i>
+      <i class="fa-solid fa-face-grin-hearts"></i>
+    </div>
+
+    <div class="main">
+      <video-player>
+        <video-skin>
+          <video src="./hoppers.mp4" playsinline></video>
+        </video-skin>
+      </video-player>
+
+      <div class="movie-info">
+        <div class="movie-meta">
+          <span class="badge">HD</span>
+          <span class="year">2024</span>
+        </div>
+        <h1 class="movie-title">Hoppers</h1>
+        <p class="movie-desc">Nhấn nút phát để bắt đầu xem phim.</p>
+      </div>
+
+      <video class="backup-video" src="./hoppers.mp4" controls></video>
+    </div>
+
+    <script src="./player.js"></script>
+  </body>
+</html>
