@@ -30,7 +30,7 @@
     </header>
 
     <div class="title">
-      <p>Chào mừng đến với buổi xem phim tình cảm của Huy Pi và Nbes</p>
+      <p>Xem phim cùng Huy Pi và Nbes</p>
       <i class="fa-solid fa-heart"></i>
     </div>
     <div class="subtitle">
@@ -41,11 +41,17 @@
     </div>
 
     <div class="main">
-      <video-player>
+      <iframe
+        class="iframe"
+        src="https://ophim17.cc/phim/hoppers-cu-nhay-ky-dieu"
+        allowfullscreen
+      ></iframe>
+
+      <!-- <video-player>
         <video-skin>
           <video src="./hoppers.mp4" playsinline></video>
         </video-skin>
-      </video-player>
+      </video-player> -->
 
       <div class="movie-info">
         <div class="movie-meta">
@@ -53,12 +59,16 @@
           <span class="year">2024</span>
         </div>
         <h1 class="movie-title">Hoppers</h1>
-        <p class="movie-desc">Nhấn nút phát để bắt đầu xem phim.</p>
+        <a
+          href="https://ophim17.cc/phim/hoppers-cu-nhay-ky-dieu"
+          target="_blank"
+          class="movie-desc"
+        >
+          Nhấn đây để bắt đầu xem phim.
+        </a>
       </div>
 
-      <video class="backup-video" src="./hoppers.mp4" controls></video>
+      <!-- <video class="backup-video" src="./hoppers.mp4" controls></video> -->
     </div>
-
-    <script src="./player.js"></script>
   </body>
 </html>
