@@ -1,0 +1,343 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #fff5f8;
+  --surface: #ffffff;
+  --accent: #ff7aa2;
+  --accent-2: #ffa8c4;
+  --accent-glow: rgba(255, 122, 162, 0.28);
+  --text: #4a2c3a;
+  --muted: #b08a97;
+  --radius: 14px;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* BG ambient glow */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% -10%,
+      rgba(255, 122, 162, 0.22) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 90%,
+      rgba(255, 191, 214, 0.35) 0%,
+      transparent 60%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Floating hearts background */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hearts i {
+  position: absolute;
+  bottom: -10%;
+  color: var(--accent);
+  opacity: 0.45;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* Confetti burst */
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10%;
+  width: 8px;
+  height: 14px;
+  opacity: 0.95;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* MAIN */
+.sorry-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 60px 24px 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.sorry-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid rgba(255, 122, 162, 0.15);
+  border-radius: 22px;
+  padding: 44px 36px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(255, 122, 162, 0.18);
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.sorry-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  background: linear-gradient(120deg, var(--accent) 20%, #a56bff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sorry-text {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 0.98rem;
+  margin-bottom: 26px;
+}
+
+.reasons {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  background: rgba(255, 122, 162, 0.08);
+  border-radius: var(--radius);
+}
+
+.reasons li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.reasons li i {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.sorry-promise {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sorry-promise i {
+  color: var(--accent);
+}
+
+.btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  position: relative;
+  min-height: 70px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-yes {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 10px 30px var(--accent-glow);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-yes:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.btn-no {
+  background: #fff;
+  color: var(--muted);
+  border: 1px solid rgba(255, 122, 162, 0.3);
+  position: relative;
+  transition:
+    left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    top 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-no:hover {
+  background: rgba(255, 122, 162, 0.08);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 8px 20px rgba(255, 122, 162, 0.15);
+}
+
+.btn-no.moving {
+  position: absolute;
+}
+
+.btn-no.hidden {
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+.reply {
+  margin-top: 22px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  min-height: 1.4em;
+  background: linear-gradient(120deg, var(--accent) 20%, #a56bff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .sorry-wrap {
+    padding: 40px 16px 70px;
+  }
+
+  .sorry-card {
+    padding: 36px 24px;
+    border-radius: 18px;
+  }
+
+  .sorry-title {
+    font-size: 1.7rem;
+  }
+
+  .sorry-text {
+    font-size: 0.92rem;
+  }
+
+  .reasons {
+    padding: 14px 16px;
+  }
+
+  .btn-row {
+    min-height: 110px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .sorry-card {
+    padding: 28px 18px;
+  }
+
+  .sorry-title {
+    font-size: 1.45rem;
+  }
+
+  .sorry-promise {
+    font-size: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .btn-row {
+    flex-direction: column;
+    min-height: 130px;
+  }
+}
